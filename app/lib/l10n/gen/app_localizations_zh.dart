@@ -58,7 +58,7 @@ class L10nZh extends L10n {
   String get a11yRestoreCopied => '授权命令已复制';
 
   @override
-  String get accessPickTitle => '想让 DSH Go 帮你做哪些事';
+  String get accessPickTitle => '想让 Aevum 帮你做哪些事';
 
   @override
   String get accessPickMessage => '选好后逐项开启';
@@ -203,7 +203,7 @@ class L10nZh extends L10n {
   String get accessPopupTitle => '允许后台弹出界面';
 
   @override
-  String get accessPopupWhy => '手机操控做完能回到 DSH Go';
+  String get accessPopupWhy => '手机操控做完能回到 Aevum';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -228,7 +228,7 @@ class L10nZh extends L10n {
   String get accessRestrictedTitle => '先允许受限制的设置';
 
   @override
-  String get accessRestrictedTap => '在无障碍里点一下「DSH 手机操控」，出现「受限制的设置」时点确定';
+  String get accessRestrictedTap => '在无障碍里点一下「Aevum 手机操控」，出现「受限制的设置」时点确定';
 
   @override
   String get accessRestrictedMenu => '在应用信息里点右上角的三个点，选「允许受限制的设置」';
@@ -237,7 +237,7 @@ class L10nZh extends L10n {
   String get accessRestrictedAdvanced => '在应用信息的「高级设置」里打开「允许受限制的设置」';
 
   @override
-  String get accessRestrictedBack => '回到无障碍，打开「DSH 手机操控」';
+  String get accessRestrictedBack => '回到无障碍，打开「Aevum 手机操控」';
 
   @override
   String get accessRestrictedHelp => '看图示';
@@ -11751,7 +11751,7 @@ class L10nZh extends L10n {
   String get localeEn => 'English';
 
   @override
-  String get localEnvChooseTitle => 'DSH 在哪里运行？';
+  String get localEnvChooseTitle => 'Aevum 在哪里运行？';
 
   @override
   String get localEnvChooseMessage => '之后可以在设置里更改';
@@ -11772,10 +11772,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => '连接电脑或服务器上的 DSH';
+  String get localEnvRemoteDetail => '连接电脑或服务器上的 Aevum';
 
   @override
-  String get localEnvUnavailable => '这台设备暂时不能在本机运行 DSH';
+  String get localEnvUnavailable => '这台设备暂时不能在本机运行 Aevum';
 
   @override
   String get localEnvUnsupported => '暂不支持';
@@ -11787,7 +11787,7 @@ class L10nZh extends L10n {
   String get localEnvInstallTitle => '安装本机运行环境';
 
   @override
-  String get localEnvInstallMessage => '在这台手机上运行 DSH';
+  String get localEnvInstallMessage => '在这台手机上运行 Aevum';
 
   @override
   String localEnvFactStorage(int storage) {
@@ -11874,7 +11874,7 @@ class L10nZh extends L10n {
   String get marketInstallRefused => '这个引擎不能安装市场插件';
 
   @override
-  String get localEnvChooseUseTitle => '想怎么用 dsh-Go？';
+  String get localEnvChooseUseTitle => '想怎么用 Aevum？';
 
   @override
   String get localEnvTavernTitle => '和角色聊天';
@@ -17852,7 +17852,7 @@ class L10nZh extends L10n {
   String get remoteSwitchHost => '切换主机';
 
   @override
-  String get remoteThisPhoneDsh => '这台手机上的 DSH';
+  String get remoteThisPhoneDsh => '这台手机上的 Aevum';
 
   @override
   String get remoteRemoteLabel => '远程';
@@ -19740,7 +19740,7 @@ class L10nZh extends L10n {
   String get shellUsageTermsTitle => '开源许可与使用';
 
   @override
-  String get shellUsageTermsBody => 'DSH Go 是基于 DeepSeek Harness 的非官方应用，项目源码按 AGPL-3.0 许可发布。你选择的模型、远程主机及插件适用各自的条款。';
+  String get shellUsageTermsBody => 'Aevum 是基于 DeepSeek Harness 的非官方应用，项目源码按 AGPL-3.0 许可发布。你选择的模型、远程主机及插件适用各自的条款。';
 
   @override
   String get shellUsageDisclaimerTitle => '风险提示与免责声明';

@@ -84,7 +84,7 @@
     <string name="overlay_unlocked">Limits lifted</string>
     <string name="overlay_unlocked_description">Limits lifted. Tap to review.</string>
     <string name="overlay_time_remaining">%1$s remaining</string>
-    <string name="overlay_window_title">DSH Phone control</string>
+    <string name="overlay_window_title">Aevum Phone control</string>
     <plurals name="overlay_seconds">
         <item quantity="one">%1$d second</item>
         <item quantity="other">%1$d seconds</item>
@@ -268,7 +268,7 @@
     <string name="phone_role_tab">tab</string>
     <string name="phone_role_image">image</string>
     <string name="phone_role_text">text</string>
-    <string name="phone_availability_disconnected">DSH’s accessibility service isn’t connected. Turn on “DSH Phone control” in Settings → Accessibility.</string>
+    <string name="phone_availability_disconnected">Aevum’s accessibility service isn’t connected. Turn on “Aevum Phone control” in Settings → Accessibility.</string>
     <string name="phone_availability_screen_off">The screen is off. Turn it on and unlock to let DSH control the phone.</string>
     <string name="phone_availability_locked">The phone is locked. Unlock to continue.</string>
     <!-- safe -->

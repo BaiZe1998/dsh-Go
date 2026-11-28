@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/diy_build.dart';
 import 'app_sheet.dart';
 import 'sheet_title_bar.dart';
 
@@ -29,8 +30,8 @@ Future<void> showUsagePrivacyNotice(BuildContext context, {required String platf
                 Text(body, style: theme.textTheme.bodyMedium),
                 const SizedBox(height: 16),
               ],
-              if (platform != 'ohos') Text(l10n.shellUsagePrivacyStats, style: theme.textTheme.bodyMedium),
-              if (platform == 'android') ...[
+              if (!diyBuild && platform != 'ohos') Text(l10n.shellUsagePrivacyStats, style: theme.textTheme.bodyMedium),
+              if (!diyBuild && platform == 'android') ...[
                 const SizedBox(height: 8),
                 Text(l10n.shellUsagePrivacyAndroid, style: theme.textTheme.bodyMedium),
               ],

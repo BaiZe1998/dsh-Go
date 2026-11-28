@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
+import '../../state/diy_build.dart';
 import '../common/fade_in.dart';
 import '../fx/metal/metal_text.dart';
 import '../shell/brand_mark.dart';
@@ -52,7 +53,7 @@ class WelcomePage extends StatelessWidget {
           ),
         ),
         const Spacer(flex: 6),
-        const FadeSlideIn(delay: Duration(milliseconds: 280), child: UsageNoticeRow()),
+        if (!diyBuild) const FadeSlideIn(delay: Duration(milliseconds: 280), child: UsageNoticeRow()),
         const SizedBox(height: 20),
         FadeSlideIn(
           delay: const Duration(milliseconds: 320),

@@ -231,7 +231,7 @@
   "remoteHostKeyReading": "Reading host fingerprint…",
   "remoteHostSwitcherSemantics": "Current host: {name}, {status}. Switch host",
   "remoteSwitchHost": "Switch host",
-  "remoteThisPhoneDsh": "DSH on this phone",
+  "remoteThisPhoneDsh": "Aevum on this phone",
   "remoteRemoteLabel": "Remote",
   "remoteRemotePlatform": "Remote · {platform}",
   "remoteRelaySwitchWarning": "DSH Remote connects to one host at a time. Switching disconnects the previous host.",
