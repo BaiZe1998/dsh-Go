@@ -75,8 +75,7 @@ jobs:
       - name: Run Flutter tests and render new goldens
         id: render
         run: |
-          flutter test --no-pub --update-goldens --concurrency=4 --reporter github \
-            test/access test/onboarding test/usage
+          flutter test --no-pub --update-goldens --concurrency=4 --reporter github test
       - name: Collect changed golden images
         if: always() && steps.render.outcome != 'skipped'
         env:

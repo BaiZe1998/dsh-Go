@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import '../../state/app_info.dart';
+import '../../state/diy_build.dart';
 import '../theme/theme.dart';
 import 'brand_glyph.g.dart';
 
-/// The dsh-go mark: a fish tail with its bubble.
+/// The dsh-go mark: a fish tail with its bubble. DIY builds draw the Aevum
+/// art instead (raster, `assets/brand/aevum.png`; see `diy_build.dart`).
 ///
 /// Vector paths generated from the brand masters in `assets/brand/`
 /// (`brand_glyph.g.dart`, by `tool/make_brand_mark.py`), in the launcher icon's
@@ -31,23 +33,27 @@ class BrandMark extends StatelessWidget {
   final bool tile;
 
   /// Width / height of the glyph.
-  static const aspect = BrandGlyph.aspect;
+  static const aspect = diyBuild ? 543 / 480 : BrandGlyph.aspect;
 
   /// The glyph's visual centre, the area centroid of its ink, as fractions of its
   /// width and height from the top left. A little below the box's centre: the body
-  /// carries the weight.
-  static final visualCentre = Offset(
-    (BrandGlyph.centroid.dx - BrandGlyph.box.left) / BrandGlyph.box.width,
-    (BrandGlyph.centroid.dy - BrandGlyph.box.top) / BrandGlyph.box.height,
-  );
+  /// carries the weight. The Aevum art centres at its box's middle.
+  static final visualCentre = diyBuild
+      ? const Offset(0.5, 0.5)
+      : Offset(
+          (BrandGlyph.centroid.dx - BrandGlyph.box.left) / BrandGlyph.box.width,
+          (BrandGlyph.centroid.dy - BrandGlyph.box.top) / BrandGlyph.box.height,
+        );
 
   /// How far to move a glyph of height [size] so its visual centre, not its box,
   /// sits on the centre of the space it is centred in.
-  static Offset opticalShift(double size) =>
-      Offset((0.5 - visualCentre.dx) * size * aspect, (0.5 - visualCentre.dy) * size);
+  static Offset opticalShift(double size) => diyBuild
+      ? Offset.zero
+      : Offset((0.5 - visualCentre.dx) * size * aspect, (0.5 - visualCentre.dy) * size);
 
   @override
   Widget build(BuildContext context) {
+    if (diyBuild) return _aevum();
     final style = tile
         ? _Style.tile
         : color != null
@@ -62,6 +68,42 @@ class BrandMark extends StatelessWidget {
         size: tile ? Size.square(size) : Size(size * aspect, size),
         painter: _BrandPainter(style, color),
       ),
+    );
+  }
+
+  /// The DIY mark: the Aevum art, its silhouette under a flat [color] tint, or on
+  /// the white rounded tile the launcher icon uses.
+  Widget _aevum() {
+    final Widget art = color != null && !tile
+        ? Image.asset(
+            'assets/brand/aevum_mono.png',
+            width: size * aspect,
+            height: size,
+            fit: BoxFit.contain,
+            color: color,
+            colorBlendMode: BlendMode.srcIn,
+          )
+        : Image.asset(
+            'assets/brand/aevum.png',
+            width: tile ? null : size * aspect,
+            height: tile ? null : size,
+            fit: BoxFit.contain,
+          );
+    return Semantics(
+      label: AppInfo.wordmark,
+      image: true,
+      child: tile
+          ? Container(
+              width: size,
+              height: size,
+              padding: EdgeInsets.all(size * 0.14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(size * 0.22),
+              ),
+              child: art,
+            )
+          : art,
     );
   }
 }
