@@ -1,4 +1,5 @@
 import '../l10n/l10n.dart';
+import 'diy_build.dart';
 
 /// Build-time app metadata.
 ///
@@ -16,11 +17,11 @@ abstract final class AppInfo {
 
   /// The app's name as the phone shows it: launcher, Recents, notifications, system
   /// settings, the licence page. Matches `android:label` in AndroidManifest.xml.
-  static const name = 'DSH Go';
+  static const name = diyBuild ? 'Aevum' : 'DSH Go';
 
   /// The in-app wordmark: the drawer's lockup, the welcome page and the brand mark's
   /// spoken label.
-  static const wordmark = 'DSH';
+  static const wordmark = diyBuild ? 'Aevum' : 'DSH';
 
   /// Required wording: the app is built on DSH but is not an official DeepSeek product.
   /// Shown on the About and licence pages.
