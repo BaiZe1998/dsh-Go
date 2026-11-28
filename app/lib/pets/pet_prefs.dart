@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../performance/performance_state.dart';
+import '../state/diy_build.dart';
 import 'pet_library.dart';
 import 'pet_state.dart';
 
@@ -50,7 +51,7 @@ enum PetOverlayFraming {
 @immutable
 class PetPrefs {
   const PetPrefs({
-    this.packId = defaultPetId,
+    this.packId = diyBuild ? noPetId : defaultPetId,
     this.packExplicit = true,
     this.size = PetSize.medium,
     this.customHeight = 30,
@@ -160,7 +161,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
   @override
   PetPrefs build() {
     ref.listen(performanceDefaultsProvider.select((p) => p.petEnabled), (_, next) {
-      if (!state.packExplicit) state = state.copyWith(packId: next ? defaultPetId : noPetId);
+      if (!state.packExplicit) state = state.copyWith(packId: !diyBuild && next ? defaultPetId : noPetId);
     });
     _loaded = _load();
     return const PetPrefs(packExplicit: false);
@@ -191,7 +192,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
       state = PetPrefs(
         packId: explicit
             ? pack!
-            : ref.read(performanceDefaultsProvider).petEnabled
+            : !diyBuild && ref.read(performanceDefaultsProvider).petEnabled
             ? defaultPetId
             : noPetId,
         packExplicit: explicit,

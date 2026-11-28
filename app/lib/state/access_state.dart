@@ -30,6 +30,7 @@ import '../runtime/runtime_bridge.dart' show RuntimePhase;
 import '../runtime/runtime_state.dart';
 import '../ui/chat/voice/voice_bridge.dart' show VoicePermission;
 import 'android_features.dart';
+import 'diy_build.dart';
 import 'engine_control.dart';
 import 'notify_state.dart';
 import 'phone_state.dart';
@@ -61,7 +62,7 @@ List<AccessFeature> accessFeaturesFor(String os) => switch (os) {
   'ohos' => const [AccessFeature.alerts, AccessFeature.systemActions, AccessFeature.voice],
   _ when androidSystemFeaturesOn(os) => const [
     AccessFeature.files,
-    AccessFeature.pet,
+    if (!diyBuild) AccessFeature.pet,
     AccessFeature.phone,
     AccessFeature.background,
     AccessFeature.voice,

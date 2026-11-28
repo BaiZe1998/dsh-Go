@@ -240,7 +240,7 @@ class SettingsScreen extends ConsumerWidget {
               value: settings.foldCompletedTurns,
               onChanged: (v) => unawaited(notifier.setFoldCompletedTurns(v)),
             ),
-            const PetEntryTile(tint: SettingsHues.appearance),
+            if (!diyBuild) const PetEntryTile(tint: SettingsHues.appearance),
           ],
         ),
         SettingsSection(
