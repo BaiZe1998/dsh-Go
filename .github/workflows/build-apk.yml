@@ -2,10 +2,12 @@
 # APK and uploads it as an artifact. Not part of upstream releases, which
 # follow docs/release.md (release key, runtime companions, update feed).
 #
-# The APK is signed with the runner's debug key (build.gradle.kts falls back
-# to it when app/android/key.properties is absent), so it cannot overwrite an
-# install of the official release: uninstall that first. The keystore is
-# cached so consecutive runs keep one signature and can overwrite each other.
+# The APK is a --side build (package ...dsh_app.test, launcher name
+# "DSH Go 测试", own data), so it installs next to the official release
+# instead of over it. It is signed with the runner's debug key
+# (build.gradle.kts falls back to it when app/android/key.properties is
+# absent); the keystore is cached across runs, so each run's APK can
+# overwrite the previous run's install.
 name: Build APK
 
 on:
@@ -81,7 +83,7 @@ jobs:
           (cd android && gradle wrapper --gradle-distribution-url \
             "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip")
       - name: Build the APK
-        run: tooling/build-apk.sh --no-companion --no-star
+        run: tooling/build-apk.sh --no-companion --no-star --side
       - name: Save the debug keystore
         if: steps.keystore.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -90,7 +92,7 @@ jobs:
           key: ${{ steps.keystore.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dsh-go-dev-apk-${{ github.run_number }}
+          name: dsh-go-dev-side-apk-${{ github.run_number }}
           path: app/build/app/outputs/flutter-apk/app-arm64-release.apk
           retention-days: 14
           compression-level: 0
