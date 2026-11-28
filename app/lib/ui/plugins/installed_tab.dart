@@ -24,10 +24,10 @@ import 'plugins_screen.dart';
 /// and on-demand bundles. Infrastructure bundles (dsh-base, web-app, ...)
 /// are not listed.
 class InstalledPluginsSliver extends ConsumerStatefulWidget {
-  const InstalledPluginsSliver({super.key, required this.onBrowse});
+  const InstalledPluginsSliver({super.key, this.onBrowse});
 
-  /// Switches to the market tab.
-  final VoidCallback onBrowse;
+  /// Switches to the market tab; null in DIY builds, which have no market.
+  final VoidCallback? onBrowse;
 
   @override
   ConsumerState<InstalledPluginsSliver> createState() => _InstalledPluginsSliverState();
@@ -298,7 +298,7 @@ class _PendingTile extends ConsumerWidget {
 class _EmptyInstalled extends StatelessWidget {
   const _EmptyInstalled({required this.onBrowse});
 
-  final VoidCallback onBrowse;
+  final VoidCallback? onBrowse;
 
   @override
   Widget build(BuildContext context) {
@@ -307,7 +307,7 @@ class _EmptyInstalled extends StatelessWidget {
       art: const FeatureTile(FeatureKind.plugins, size: FeatureTile.empty),
       title: l10n.pluginsNoThirdParty,
       message: l10n.pluginsPluginsDescription,
-      actionLabel: l10n.pluginsBrowseMarket,
+      actionLabel: onBrowse == null ? null : l10n.pluginsBrowseMarket,
       onAction: onBrowse,
       padding: const EdgeInsets.fromLTRB(32, 24, 32, 8),
     );

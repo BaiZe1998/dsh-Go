@@ -18,6 +18,7 @@ import '../../share_code/share_codec.dart' show shareFileExtension, shareFileMim
 import '../../share_hosted/hosted_client.dart' show HostedShareException;
 import '../share_hosted/hosted_link_maker.dart' show hostedConversationLinkMaker;
 import '../../state/artifacts.dart' show FilesChannel, filesChannelProvider;
+import '../../state/diy_build.dart';
 
 /// 「我的分享链接」 for the share panel's link page.
 export '../share_hosted/manage_links_button.dart' show ManageLinksButton;
@@ -185,7 +186,9 @@ abstract class ConversationLinkMaker {
   Duration get undoWindow;
 }
 
-final conversationLinkMakerProvider = Provider<ConversationLinkMaker?>(hostedConversationLinkMaker);
+final conversationLinkMakerProvider = Provider<ConversationLinkMaker?>(
+  (ref) => diyBuild ? null : hostedConversationLinkMaker(ref),
+);
 
 /// The bytes a link maker uploads.
 Uint8List conversationFileBytes(String fileText) => Uint8List.fromList(utf8.encode(fileText));

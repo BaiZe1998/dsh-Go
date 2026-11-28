@@ -50,6 +50,7 @@ import '../shell/brand_mark.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../../state/diy_build.dart';
 import '../update/update_tiles.dart' show UpdateBadge;
 import 'about_page.dart';
 import 'appearance/appearance_page.dart';
@@ -130,7 +131,7 @@ class SettingsScreen extends ConsumerWidget {
     final hostName = host.isLocal ? l10n.commonThisPhone : ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
     // 帮助与关于.
     final update = ref.watch(appUpdateProvider);
-    final newVersion = update.hasUpdate && !update.isSkipped;
+    final newVersion = !diyBuild && update.hasUpdate && !update.isSkipped;
 
     final page = AppPage.list(
       title: l10n.commonSettings,
@@ -318,12 +319,13 @@ class SettingsScreen extends ConsumerWidget {
                 value: Text(l10n.askAiTooltip),
                 onTap: () => unawaited(askAi(context, AskAiTopic.overview)),
               ),
-            SettingsTile(
-              icon: AppIcons.community,
-              tint: SettingsHues.help,
-              spot: Spots.community,
-              onTap: () => _push(context, communityPage()),
-            ),
+            if (!diyBuild)
+              SettingsTile(
+                icon: AppIcons.community,
+                tint: SettingsHues.help,
+                spot: Spots.community,
+                onTap: () => _push(context, communityPage()),
+              ),
             SettingsTile(
               icon: AppIcons.diagnostics,
               tint: SettingsHues.help,

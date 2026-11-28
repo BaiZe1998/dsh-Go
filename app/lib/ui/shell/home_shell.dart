@@ -44,6 +44,7 @@ import '../share_code/share_code_host.dart';
 import '../tavern/tavern_intake.dart';
 import '../star/star_prompt_host.dart';
 import '../theme/theme.dart';
+import '../../state/diy_build.dart';
 import '../update/update_launch_check.dart';
 import '../wallpaper/wallpaper_backdrop.dart';
 import '../web/dsh_web_launcher.dart';
@@ -362,7 +363,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                         ],
                       ],
                       // Daily update check + install resume (draws nothing).
-                      const UpdateLaunchCheck(),
+                      if (!diyBuild) const UpdateLaunchCheck(),
                       // The voice model chosen during setup: download, resume, ready / failed notices (draws nothing).
                       const VoiceModelHost(),
                       // 公测版: once in a while, an invitation to star the project (draws nothing).

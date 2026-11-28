@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../state/app_info.dart';
+import '../state/diy_build.dart';
 import 'usage_ledger.dart';
 
 /// `--dart-define=DSH_USAGE_ENDPOINT=https://…` points a build elsewhere
@@ -40,9 +41,9 @@ Uri? usageEndpointFrom(String text) {
 
 /// Whether this build counts and reports at all: release builds, and builds
 /// pointed at a test endpoint. Debug runs and tests stay out of the numbers
-/// (tests switch it on where they check it).
+/// (tests switch it on where they check it). DIY builds never report.
 abstract final class UsageBuild {
-  static bool active = kReleaseMode || usageEndpointFrom(_endpointOverride) != null;
+  static bool active = !diyBuild && (kReleaseMode || usageEndpointFrom(_endpointOverride) != null);
 }
 
 /// One POST; a seam so tests never touch the network.

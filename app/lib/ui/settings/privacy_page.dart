@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/credential_recovery.dart';
+import '../../state/diy_build.dart';
 import '../../state/engine_settings_state.dart';
 import '../engine_settings/namespace_copy.dart';
 import '../phone/phone_control_screen.dart';
@@ -36,7 +37,7 @@ class PrivacyPage extends ConsumerWidget {
         SettingsSection(
           title: l10n.hubPrivacySharing,
           children: [
-            const HostedLinksSettingsTile(icon: false),
+            if (!diyBuild) const HostedLinksSettingsTile(icon: false),
             SettingsTile(spot: Spots.shareConfig, onTap: () => unawaited(showShareProfileSheet(context))),
           ],
         ),
@@ -52,7 +53,7 @@ class PrivacyPage extends ConsumerWidget {
               ),
             ],
           ),
-        const UsageStatsSection(),
+        if (!diyBuild) const UsageStatsSection(),
         SettingsSection(
           title: l10n.phoneLocalOcrTitle,
           footer: Text('${l10n.phoneLocalOcrDisclosure}\n\n${l10n.phoneLocalOcrDetails}'),

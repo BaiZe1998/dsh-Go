@@ -14,6 +14,7 @@ import '../../plugins/native/native_icons.dart';
 import '../../plugins/native/native_state.dart';
 import '../../plugins/seams/seams.dart';
 import '../../state/android_features.dart';
+import '../../state/diy_build.dart';
 import '../../state/plugins_state.dart';
 import '../common/feature_tile.dart';
 import '../agents/team_page.dart';
@@ -323,21 +324,23 @@ final featureSections = <FeatureSection>[
     ),
   ]),
   FeatureSection.localized((l10n) => l10n.catalogCommunitySharingSection, [
-    FeatureItem.localized(
-      id: 'forum',
-      title: (l10n) => l10n.catalogForum,
-      summary: (l10n) => l10n.catalogForumSummary,
-      icon: AppIcons.forum,
-      native: (_) => const ForumHomePage(),
-    ),
-    FeatureItem.localized(
-      id: 'community',
-      title: (l10n) => l10n.catalogCommunity,
-      summary: (l10n) => l10n.catalogCommunitySummary,
-      icon: AppIcons.community,
-      tile: FeatureKind.community,
-      native: (_) => communityPage(),
-    ),
+    if (!diyBuild)
+      FeatureItem.localized(
+        id: 'forum',
+        title: (l10n) => l10n.catalogForum,
+        summary: (l10n) => l10n.catalogForumSummary,
+        icon: AppIcons.forum,
+        native: (_) => const ForumHomePage(),
+      ),
+    if (!diyBuild)
+      FeatureItem.localized(
+        id: 'community',
+        title: (l10n) => l10n.catalogCommunity,
+        summary: (l10n) => l10n.catalogCommunitySummary,
+        icon: AppIcons.community,
+        tile: FeatureKind.community,
+        native: (_) => communityPage(),
+      ),
     FeatureItem.localized(
       id: 'ds-bot',
       title: (_) => 'DS Bot',

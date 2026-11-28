@@ -85,7 +85,12 @@ jobs:
           (cd android && gradle wrapper --gradle-distribution-url \
             "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip")
       - name: Build the APK
-        run: tooling/build-apk.sh --no-companion --no-star --side
+        # DSH_DIY_BUILD strips the update checks and the author-hosted service
+        # entries (app/lib/state/diy_build.dart); an empty DSH_WORKSHOP_ORIGIN
+        # builds without the Workshop.
+        run: >-
+          tooling/build-apk.sh --no-companion --no-star --side --
+          --dart-define=DSH_DIY_BUILD=true --dart-define=DSH_WORKSHOP_ORIGIN=
       - name: Save the debug keystore
         if: steps.keystore.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

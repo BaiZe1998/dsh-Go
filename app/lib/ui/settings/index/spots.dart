@@ -8,6 +8,7 @@
 // row can import it.
 
 import '../../../l10n/l10n.dart';
+import '../../../state/diy_build.dart';
 
 /// A piece of UI text, resolved in a given language.
 typedef Label = String Function(L10n l10n);
@@ -592,13 +593,14 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => l.searchKwPrivacy,
     links: const ['privacy'],
   ),
-  SettingsPageMeta(
-    SettingsPageId.sharedLinks,
-    title: (l) => l.remoteHostedMyLinks,
-    parent: SettingsPageId.privacy,
-    keywords: (l) => l.searchKwSharedLinks,
-    links: const ['shared-links'],
-  ),
+  if (!diyBuild)
+    SettingsPageMeta(
+      SettingsPageId.sharedLinks,
+      title: (l) => l.remoteHostedMyLinks,
+      parent: SettingsPageId.privacy,
+      keywords: (l) => l.searchKwSharedLinks,
+      links: const ['shared-links'],
+    ),
   // 主机
   SettingsPageMeta(
     SettingsPageId.engine,
